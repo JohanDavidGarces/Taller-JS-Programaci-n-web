@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM DINÁMICO 2.0</title>
+</head>
+<body>
+    <h1> lista tareas</h1>
+    <div id="root"></div>
+
+    <script>
+        const tareas= [
+            "Hacer taller JavaScript pero pro ",
+            "Hacer ejercicio de Bases de datos 🌚 pero pro ",
+            "Aprender Git pero así bien re pro "
+        ];
+        const lista = document.createElement("ul");
+        tareas.forEach(tarea =>{
+            const li = document.createElement("li");
+            li.textContent= tarea;
+            
+            const botonEliminar = document.createElement("button");
+            botonEliminar.textContent = " Eliminar";
+            
+            botonEliminar.classList.add('delete-button'); 
+            
+            
+            li.appendChild(botonEliminar);
+            lista.appendChild(li);
+            
+        });
+        
+        lista.addEventListener('click', (event) => {
+            if (event.target.classList.contains('delete-button')) {
+                event.target.closest('li').remove();
+            }
+        });
+        
+        document.getElementById("root").appendChild(lista);
+
+    </script>
+    
+</body>
+</html>

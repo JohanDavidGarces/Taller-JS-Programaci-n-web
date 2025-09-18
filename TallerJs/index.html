@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM DINÁMICO</title>
+</head>
+<body>
+    <h1> lista tareas</h1>
+    <div id="root"></div>
+
+    <script>
+        const tareas= [
+            "Hacer taller JavaScript",
+            "Hacer ejercicio de estructura de datos",
+            "Aprender Git"
+        ];
+        const lista = document.createElement("ul");
+        tareas.forEach(tarea =>{
+            const li = document.createElement("li");
+            li.textContent= tarea;
+            lista.appendChild(li);
+        });
+        document.getElementById("root").appendChild(lista);
+    </script>
+    
+</body>
+</html>
